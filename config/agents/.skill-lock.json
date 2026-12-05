@@ -1,223 +1,4 @@
 {
-  "version": 3,
-  "skills": {
-    "find-skills": {
-      "source": "vercel-labs/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
-      "installedAt": "2026-02-11T12:04:28.973Z",
-      "updatedAt": "2026-08-29T19:00:36.595Z"
-    },
-    "simplify": {
-      "source": "brianlovin/claude-config",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/brianlovin/claude-config.git",
-      "skillPath": "skills/simplify/SKILL.md",
-      "skillFolderHash": "83566973442dc05bcf5abbe83053e8a8e5f50b6b",
-      "installedAt": "2026-02-25T09:58:29.747Z",
-      "updatedAt": "2026-02-25T09:58:29.747Z"
-    },
-    "ast-grep": {
-      "source": "ast-grep/agent-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ast-grep/agent-skill.git",
-      "skillPath": "ast-grep/skills/ast-grep/SKILL.md",
-      "skillFolderHash": "ef60f77564e2d47d0cba25a809daa3af8f0c469b",
-      "installedAt": "2026-02-27T10:52:41.358Z",
-      "updatedAt": "2026-02-27T10:52:41.358Z"
-    },
-    "worktrunk": {
-      "source": "max-sixty/worktrunk",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/max-sixty/worktrunk.git",
-      "skillPath": "skills/worktrunk/SKILL.md",
-      "skillFolderHash": "85c0a2c58e134047e8b7d439f649dd47e0bc063d",
-      "installedAt": "2026-03-16T08:14:23.272Z",
-      "updatedAt": "2026-08-29T19:00:39.612Z"
-    },
-    "agent-browser": {
-      "source": "vercel-labs/agent-browser",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
-      "skillPath": "skills/agent-browser/SKILL.md",
-      "skillFolderHash": "82def67855a0d2aad7794207951820fa5422fdb0",
-      "installedAt": "2026-09-07T13:08:01.996Z",
-      "updatedAt": "2026-09-07T13:08:01.996Z"
-    },
-    "herdr": {
-      "source": "herdrdev/herdr",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/herdrdev/herdr.git",
-      "skillPath": "skills/herdr/SKILL.md",
-      "skillFolderHash": "6985a5e8418d43171c45c2a9e04b02de7308e1d8",
-      "installedAt": "2026-09-17T14:44:56.653Z",
-      "updatedAt": "2026-09-17T14:44:56.653Z"
-    },
-    "jscpd": {
-      "source": "kucherenko/jscpd",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/kucherenko/jscpd.git",
-      "skillPath": "skills/jscpd/SKILL.md",
-      "skillFolderHash": "685662879f14baba8d335acf954462c4c918201e",
-      "installedAt": "2026-09-17T16:17:22.979Z",
-      "updatedAt": "2026-09-17T16:17:22.979Z"
-    },
-    "dry-refactoring": {
-      "source": "kucherenko/jscpd",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/kucherenko/jscpd.git",
-      "skillPath": "skills/dry-refactoring/SKILL.md",
-      "skillFolderHash": "2f61f3b9fed215cfca84183a0dbd5cb9ad72630e",
-      "installedAt": "2026-09-17T16:17:35.027Z",
-      "updatedAt": "2026-09-17T16:17:35.027Z"
-    },
-    "memory-capture": {
-      "source": "basicmachines-co/basic-memory",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
-      "skillPath": "skills/memory-capture/SKILL.md",
-      "skillFolderHash": "d7f0382cebb649a4e7a4bd073c45df99cd9707e7",
-      "installedAt": "2026-09-24T20:48:54.232Z",
-      "updatedAt": "2026-09-24T20:48:54.232Z"
-    },
-    "memory-ci-capture": {
-      "source": "basicmachines-co/basic-memory",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
-      "skillPath": "skills/memory-ci-capture/SKILL.md",
-      "skillFolderHash": "bd707013314644acaf0752c6d5fc281d4f2511ee",
-      "installedAt": "2026-09-24T20:48:54.234Z",
-      "updatedAt": "2026-09-24T20:48:54.234Z"
-    },
-    "memory-continue": {
-      "source": "basicmachines-co/basic-memory",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
-      "skillPath": "skills/memory-continue/SKILL.md",
-      "skillFolderHash": "a83d46a66ec01b03e9f14937e5d527c859100f2b",
-      "installedAt": "2026-09-24T20:48:54.235Z",
-      "updatedAt": "2026-09-24T20:48:54.235Z"
-    },
-    "memory-curate": {
-      "source": "basicmachines-co/basic-memory",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
-      "skillPath": "skills/memory-curate/SKILL.md",
-      "skillFolderHash": "0b5a69943b333a8d454ca1cfc4516dfdffe33978",
-      "installedAt": "2026-09-24T20:48:54.236Z",
-      "updatedAt": "2026-09-24T20:48:54.236Z"
-    },
-    "memory-defrag": {
-      "source": "basicmachines-co/basic-memory",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
-      "skillPath": "skills/memory-defrag/SKILL.md",
-      "skillFolderHash": "029c27cd215e8feb2e3ef093c35cb31262a340ba",
-      "installedAt": "2026-09-24T20:48:54.236Z",
-      "updatedAt": "2026-09-24T20:48:54.236Z"
-    },
-    "memory-ingest": {
-      "source": "basicmachines-co/basic-memory",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
-      "skillPath": "skills/memory-ingest/SKILL.md",
-      "skillFolderHash": "f549204538f0c5024eee06a165920151f7e493ab",
-      "installedAt": "2026-09-24T20:48:54.237Z",
-      "updatedAt": "2026-09-24T20:48:54.237Z"
-    },
-    "memory-lifecycle": {
-      "source": "basicmachines-co/basic-memory",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
-      "skillPath": "skills/memory-lifecycle/SKILL.md",
-      "skillFolderHash": "3e3456bad0979df2056eca40d00f49d91f22d9e9",
-      "installedAt": "2026-09-24T20:48:54.237Z",
-      "updatedAt": "2026-09-24T20:48:54.237Z"
-    },
-    "memory-literary-analysis": {
-      "source": "basicmachines-co/basic-memory",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
-      "skillPath": "skills/memory-literary-analysis/SKILL.md",
-      "skillFolderHash": "30d15414f773174aa177daca164bbf93d59a28a0",
-      "installedAt": "2026-09-24T20:48:54.238Z",
-      "updatedAt": "2026-09-24T20:48:54.238Z"
-    },
-    "memory-metadata-search": {
-      "source": "basicmachines-co/basic-memory",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
-      "skillPath": "skills/memory-metadata-search/SKILL.md",
-      "skillFolderHash": "2b8831a2ee811f174e959f8bf13751aaff8a7211",
-      "installedAt": "2026-09-24T20:48:54.239Z",
-      "updatedAt": "2026-09-24T20:48:54.239Z"
-    },
-    "memory-notes": {
-      "source": "basicmachines-co/basic-memory",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
-      "skillPath": "skills/memory-notes/SKILL.md",
-      "skillFolderHash": "52808488c128bba879d7cc2affbf53f150d97491",
-      "installedAt": "2026-09-24T20:48:54.239Z",
-      "updatedAt": "2026-09-24T20:48:54.239Z"
-    },
-    "memory-onboarding": {
-      "source": "basicmachines-co/basic-memory",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
-      "skillPath": "skills/memory-onboarding/SKILL.md",
-      "skillFolderHash": "0ac4a2fde9e1e4fc809aed39733072d39d6c2aa3",
-      "installedAt": "2026-09-24T20:48:54.240Z",
-      "updatedAt": "2026-09-24T20:48:54.240Z"
-    },
-    "memory-reflect": {
-      "source": "basicmachines-co/basic-memory",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
-      "skillPath": "skills/memory-reflect/SKILL.md",
-      "skillFolderHash": "8aa83d50c0113e1d86928e19ec8a0bf3d272b355",
-      "installedAt": "2026-09-24T20:48:54.240Z",
-      "updatedAt": "2026-09-24T20:48:54.240Z"
-    },
-    "memory-research": {
-      "source": "basicmachines-co/basic-memory",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
-      "skillPath": "skills/memory-research/SKILL.md",
-      "skillFolderHash": "651c6a5ed7fe7a6a790b3179d7fe47baa7565259",
-      "installedAt": "2026-09-24T20:48:54.241Z",
-      "updatedAt": "2026-09-24T20:48:54.241Z"
-    },
-    "memory-schema": {
-      "source": "basicmachines-co/basic-memory",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
-      "skillPath": "skills/memory-schema/SKILL.md",
-      "skillFolderHash": "d0ade1643617171b4b15a86b3c16a917f98d42e3",
-      "installedAt": "2026-09-24T20:48:54.241Z",
-      "updatedAt": "2026-09-24T20:48:54.241Z"
-    },
-    "memory-tasks": {
-      "source": "basicmachines-co/basic-memory",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
-      "skillPath": "skills/memory-tasks/SKILL.md",
-      "skillFolderHash": "b3ec5711dc1f9632af02eec5911fc9fcbc284d38",
-      "installedAt": "2026-09-24T20:48:54.242Z",
-      "updatedAt": "2026-09-24T20:48:54.242Z"
-    },
-    "show-me": {
-      "source": "humanlayer/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/humanlayer/skills.git",
-      "skillPath": "plugins/show-me/skills/show-me/SKILL.md",
-      "skillFolderHash": "362200ac2fb3c17b765049444e88de73767e6d08",
-      "installedAt": "2026-10-05T11:25:05.954Z",
-      "updatedAt": "2026-10-05T11:25:05.954Z"
-    }
-  },
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -227,13 +8,234 @@
     "codex",
     "cursor",
     "droid",
+    "fx",
     "gemini-cli",
     "github-copilot",
     "kilo",
     "kimi-code-cli",
     "opencode",
+    "pi",
     "warp",
     "zed",
     "claude-code"
-  ]
+  ],
+  "skills": {
+    "agent-browser": {
+      "installedAt": "2026-09-07T13:08:01.996Z",
+      "skillFolderHash": "82def67855a0d2aad7794207951820fa5422fdb0",
+      "skillPath": "skills/agent-browser/SKILL.md",
+      "source": "vercel-labs/agent-browser",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
+      "updatedAt": "2026-09-07T13:08:01.996Z"
+    },
+    "ast-grep": {
+      "installedAt": "2026-02-27T10:52:41.358Z",
+      "skillFolderHash": "ef60f77564e2d47d0cba25a809daa3af8f0c469b",
+      "skillPath": "ast-grep/skills/ast-grep/SKILL.md",
+      "source": "ast-grep/agent-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ast-grep/agent-skill.git",
+      "updatedAt": "2026-02-27T10:52:41.358Z"
+    },
+    "dry-refactoring": {
+      "installedAt": "2026-09-17T16:17:35.027Z",
+      "skillFolderHash": "2f61f3b9fed215cfca84183a0dbd5cb9ad72630e",
+      "skillPath": "skills/dry-refactoring/SKILL.md",
+      "source": "kucherenko/jscpd",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/kucherenko/jscpd.git",
+      "updatedAt": "2026-09-17T16:17:35.027Z"
+    },
+    "find-skills": {
+      "installedAt": "2026-02-11T12:04:28.973Z",
+      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "updatedAt": "2026-08-29T19:00:36.595Z"
+    },
+    "herdr": {
+      "installedAt": "2026-09-17T14:44:56.653Z",
+      "skillFolderHash": "6985a5e8418d43171c45c2a9e04b02de7308e1d8",
+      "skillPath": "skills/herdr/SKILL.md",
+      "source": "herdrdev/herdr",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/herdrdev/herdr.git",
+      "updatedAt": "2026-09-17T14:44:56.653Z"
+    },
+    "jscpd": {
+      "installedAt": "2026-09-17T16:17:22.979Z",
+      "skillFolderHash": "685662879f14baba8d335acf954462c4c918201e",
+      "skillPath": "skills/jscpd/SKILL.md",
+      "source": "kucherenko/jscpd",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/kucherenko/jscpd.git",
+      "updatedAt": "2026-09-17T16:17:22.979Z"
+    },
+    "memory-capture": {
+      "installedAt": "2026-09-24T20:48:54.232Z",
+      "skillFolderHash": "d7f0382cebb649a4e7a4bd073c45df99cd9707e7",
+      "skillPath": "skills/memory-capture/SKILL.md",
+      "source": "basicmachines-co/basic-memory",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
+      "updatedAt": "2026-09-24T20:48:54.232Z"
+    },
+    "memory-ci-capture": {
+      "installedAt": "2026-09-24T20:48:54.234Z",
+      "skillFolderHash": "bd707013314644acaf0752c6d5fc281d4f2511ee",
+      "skillPath": "skills/memory-ci-capture/SKILL.md",
+      "source": "basicmachines-co/basic-memory",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
+      "updatedAt": "2026-09-24T20:48:54.234Z"
+    },
+    "memory-continue": {
+      "installedAt": "2026-09-24T20:48:54.235Z",
+      "skillFolderHash": "a83d46a66ec01b03e9f14937e5d527c859100f2b",
+      "skillPath": "skills/memory-continue/SKILL.md",
+      "source": "basicmachines-co/basic-memory",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
+      "updatedAt": "2026-09-24T20:48:54.235Z"
+    },
+    "memory-curate": {
+      "installedAt": "2026-09-24T20:48:54.236Z",
+      "skillFolderHash": "0b5a69943b333a8d454ca1cfc4516dfdffe33978",
+      "skillPath": "skills/memory-curate/SKILL.md",
+      "source": "basicmachines-co/basic-memory",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
+      "updatedAt": "2026-09-24T20:48:54.236Z"
+    },
+    "memory-defrag": {
+      "installedAt": "2026-09-24T20:48:54.236Z",
+      "skillFolderHash": "029c27cd215e8feb2e3ef093c35cb31262a340ba",
+      "skillPath": "skills/memory-defrag/SKILL.md",
+      "source": "basicmachines-co/basic-memory",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
+      "updatedAt": "2026-09-24T20:48:54.236Z"
+    },
+    "memory-ingest": {
+      "installedAt": "2026-09-24T20:48:54.237Z",
+      "skillFolderHash": "f549204538f0c5024eee06a165920151f7e493ab",
+      "skillPath": "skills/memory-ingest/SKILL.md",
+      "source": "basicmachines-co/basic-memory",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
+      "updatedAt": "2026-09-24T20:48:54.237Z"
+    },
+    "memory-lifecycle": {
+      "installedAt": "2026-09-24T20:48:54.237Z",
+      "skillFolderHash": "3e3456bad0979df2056eca40d00f49d91f22d9e9",
+      "skillPath": "skills/memory-lifecycle/SKILL.md",
+      "source": "basicmachines-co/basic-memory",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
+      "updatedAt": "2026-09-24T20:48:54.237Z"
+    },
+    "memory-literary-analysis": {
+      "installedAt": "2026-09-24T20:48:54.238Z",
+      "skillFolderHash": "30d15414f773174aa177daca164bbf93d59a28a0",
+      "skillPath": "skills/memory-literary-analysis/SKILL.md",
+      "source": "basicmachines-co/basic-memory",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
+      "updatedAt": "2026-09-24T20:48:54.238Z"
+    },
+    "memory-metadata-search": {
+      "installedAt": "2026-09-24T20:48:54.239Z",
+      "skillFolderHash": "2b8831a2ee811f174e959f8bf13751aaff8a7211",
+      "skillPath": "skills/memory-metadata-search/SKILL.md",
+      "source": "basicmachines-co/basic-memory",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
+      "updatedAt": "2026-09-24T20:48:54.239Z"
+    },
+    "memory-notes": {
+      "installedAt": "2026-09-24T20:48:54.239Z",
+      "skillFolderHash": "52808488c128bba879d7cc2affbf53f150d97491",
+      "skillPath": "skills/memory-notes/SKILL.md",
+      "source": "basicmachines-co/basic-memory",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
+      "updatedAt": "2026-09-24T20:48:54.239Z"
+    },
+    "memory-onboarding": {
+      "installedAt": "2026-09-24T20:48:54.240Z",
+      "skillFolderHash": "0ac4a2fde9e1e4fc809aed39733072d39d6c2aa3",
+      "skillPath": "skills/memory-onboarding/SKILL.md",
+      "source": "basicmachines-co/basic-memory",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
+      "updatedAt": "2026-09-24T20:48:54.240Z"
+    },
+    "memory-reflect": {
+      "installedAt": "2026-09-24T20:48:54.240Z",
+      "skillFolderHash": "8aa83d50c0113e1d86928e19ec8a0bf3d272b355",
+      "skillPath": "skills/memory-reflect/SKILL.md",
+      "source": "basicmachines-co/basic-memory",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
+      "updatedAt": "2026-09-24T20:48:54.240Z"
+    },
+    "memory-research": {
+      "installedAt": "2026-09-24T20:48:54.241Z",
+      "skillFolderHash": "651c6a5ed7fe7a6a790b3179d7fe47baa7565259",
+      "skillPath": "skills/memory-research/SKILL.md",
+      "source": "basicmachines-co/basic-memory",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
+      "updatedAt": "2026-09-24T20:48:54.241Z"
+    },
+    "memory-schema": {
+      "installedAt": "2026-09-24T20:48:54.241Z",
+      "skillFolderHash": "d0ade1643617171b4b15a86b3c16a917f98d42e3",
+      "skillPath": "skills/memory-schema/SKILL.md",
+      "source": "basicmachines-co/basic-memory",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
+      "updatedAt": "2026-09-24T20:48:54.241Z"
+    },
+    "memory-tasks": {
+      "installedAt": "2026-09-24T20:48:54.242Z",
+      "skillFolderHash": "b3ec5711dc1f9632af02eec5911fc9fcbc284d38",
+      "skillPath": "skills/memory-tasks/SKILL.md",
+      "source": "basicmachines-co/basic-memory",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/basicmachines-co/basic-memory.git",
+      "updatedAt": "2026-09-24T20:48:54.242Z"
+    },
+    "show-me": {
+      "installedAt": "2026-10-05T11:25:05.954Z",
+      "skillFolderHash": "362200ac2fb3c17b765049444e88de73767e6d08",
+      "skillPath": "plugins/show-me/skills/show-me/SKILL.md",
+      "source": "humanlayer/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/humanlayer/skills.git",
+      "updatedAt": "2026-10-05T11:25:05.954Z"
+    },
+    "simplify": {
+      "installedAt": "2026-02-25T09:58:29.747Z",
+      "skillFolderHash": "83566973442dc05bcf5abbe83053e8a8e5f50b6b",
+      "skillPath": "skills/simplify/SKILL.md",
+      "source": "brianlovin/claude-config",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/brianlovin/claude-config.git",
+      "updatedAt": "2026-02-25T09:58:29.747Z"
+    },
+    "worktrunk": {
+      "installedAt": "2026-03-16T08:14:23.272Z",
+      "skillFolderHash": "85c0a2c58e134047e8b7d439f649dd47e0bc063d",
+      "skillPath": "skills/worktrunk/SKILL.md",
+      "source": "max-sixty/worktrunk",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/max-sixty/worktrunk.git",
+      "updatedAt": "2026-08-29T19:00:39.612Z"
+    }
+  },
+  "version": 3
 }
