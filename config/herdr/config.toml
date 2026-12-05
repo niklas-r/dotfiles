@@ -79,3 +79,15 @@ key = "prefix+d"
 type = "plugin_action"
 command = "niklas.agent-diff.pick"
 description = "diff agent changes in nvim"
+
+[[keys.command]]
+key = "prefix+t"
+type = "plugin_action"
+command = "agent-deck.open-board"
+description = "Agent Deck board"
+
+[[keys.command]]
+key = "prefix+shift+c"
+type = "plugin_action"
+command = "agent-deck.quick-capture"
+description = "Agent Deck quick capture"
