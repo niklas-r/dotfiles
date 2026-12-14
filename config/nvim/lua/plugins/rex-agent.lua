@@ -1,7 +1,7 @@
 return {
   dir = vim.fn.stdpath 'config' .. '/local-plugins/rex-agent.nvim',
   name = 'rex-agent.nvim',
-  cond = vim.env.REX_BLOCK ~= nil,
+  cond = vim.env.REX_BLOCK ~= nil or vim.env.REX_NVIM_WINDOW ~= nil,
   cmd = 'RexAgent',
   keys = {
     { '<leader>ac', function() require('rex-agent').comment_line() end, desc = 'rex-agent: comment line' },

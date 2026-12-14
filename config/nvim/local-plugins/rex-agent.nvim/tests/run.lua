@@ -135,6 +135,17 @@ eq("agents: fan-out timeout keeps answered", rex.agents(), {
   { id = "b", app = "x", label = "beta", state = "idle", cwd = "", same_tab = false },
 })
 
+-- nvim pane: no own block, window from REX_NVIM_WINDOW
+vim.env.REX_BLOCK, vim.env.REX_NVIM_WINDOW = nil, "w"
+fake_rex([[
+case "$*" in
+  "block ls --json") echo '{"blocks":[{"block_id":"a","label":"alpha","window_id":"w"},{"block_id":"b","label":"beta","window_id":"x"}]}' ;;
+  "block call -b a program_status"|"block call -b b program_status") echo '{"records":[{"state":"idle","app":"x"}]}' ;;
+  *) echo '{"foreground":null}' ;;
+esac
+]])
+eq("agents: pane uses REX_NVIM_WINDOW", vim.tbl_map(function(a) return a.same_tab end, rex.agents()), { true, false })
+
 if failed > 0 then
   vim.cmd("cquit " .. failed)
 end

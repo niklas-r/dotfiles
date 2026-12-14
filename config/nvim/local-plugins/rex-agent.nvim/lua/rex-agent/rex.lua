@@ -69,9 +69,9 @@ function M.agents()
   local own = vim.env.REX_BLOCK
   local ls, err = rex({ "block", "ls", "--json" })
   if not ls then return nil, err end
-  local blocks, own_window, list = ls.blocks or {}, nil, {}
+  local blocks, own_window, list = ls.blocks or {}, vim.env.REX_NVIM_WINDOW, {}
   for _, b in ipairs(blocks) do
-    if b.block_id == own then own_window = b.window_id end
+    if own_window == nil and b.block_id == own then own_window = b.window_id end
   end
   local job, closed = new_job(), false
   for _, b in ipairs(blocks) do

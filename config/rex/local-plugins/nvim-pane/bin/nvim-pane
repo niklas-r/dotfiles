@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""nvim-pane helper. Usage:
+  nvim-pane toggle BLOCK [SESSION]
+  nvim-pane files BLOCK [SESSION]            prints ROOT NUL, then PATH NUL STATS NUL LINE NUL per file
+  nvim-pane open BLOCK ROOT PATH LINE [SESSION]
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import nvim_pane as np
+
+cmd, args = (sys.argv[1], sys.argv[2:]) if len(sys.argv) > 1 else (None, [])
+try:
+    if cmd == "toggle" and len(args) in (1, 2):
+        np.toggle(*args)
+    elif cmd == "files" and len(args) in (1, 2):
+        root = np.find_root(*args)
+        sys.stdout.buffer.write(np.format_files(root, np.changed_files(root)).encode(errors="surrogateescape"))
+    elif cmd == "open" and len(args) in (4, 5):
+        np.open_file(*args)
+    else:
+        sys.exit(__doc__)
+except np.PaneError as err:
+    sys.exit(f"nvim-pane: {err}")
