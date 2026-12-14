@@ -31,6 +31,8 @@ return {
       local gh_token = vim.fn.system 'gh auth token'
       gh_token = gh_token:gsub('%s+', '') -- Remove trailing newline
 
+      local lspconfig_eslint_root = vim.lsp.config.eslint.root_dir
+
       -- Place languages servers to be installed here
       ---@type table<string, vim.lsp.ClientConfig>
       local servers = {
@@ -49,7 +51,19 @@ return {
             end,
           },
         },
-        eslint = {}, -- Using ESLint LSP for code actions
+        -- Using ESLint LSP for code actions
+        eslint = {
+          -- lspconfig's root_dir appends 'package.json' to its shared config list once any buffer
+          -- has a package.json with `eslintConfig`, then starts ESLint in projects without a config
+          root_dir = function(bufnr, on_dir)
+            local has_config = vim.fs.root(bufnr, function(name)
+              return name:match '^%.eslintrc' or name:match '^eslint%.config%.'
+            end)
+            if has_config then
+              lspconfig_eslint_root(bufnr, on_dir)
+            end
+          end,
+        },
         tailwindcss = {
           hovers = true,
           suggestions = true,
