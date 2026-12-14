@@ -11,7 +11,7 @@ local function load(file)
 end
 
 if load("agent-names/agent_names.lua") then
-	rex.bind("ctrl+s>shift+n", "agent_names_reroll")
+	rex.bind("ctrl+s>r", "agent_names_reroll")
 end
 if load("agent-diff/agent_diff.lua") then
 	rex.bind("ctrl+s>d", "agent_diff_pick")
