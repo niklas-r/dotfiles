@@ -1,10 +1,9 @@
--- This enables us to lazy load smart splits
-vim.g.smart_splits_multiplexer_integration = 'wezterm'
-
 return {
   'mrjones2014/smart-splits.nvim',
   dependencies = {
     'folke/which-key.nvim',
+    -- Its rex/ folder also holds the Rex-side actions that ~/.config/rex/init.lua loads
+    'rawnly/smart-splits-backend-rex',
   },
   event = 'VeryLazy',
   opts = {
@@ -20,6 +19,10 @@ return {
     -- the default number of lines/columns to resize by at a time
     resize = {
       amount = 3,
+    },
+    mux = {
+      backend = 'smart-splits-backend-rex',
+      warn_if_unusable = false,
     },
   },
   config = function(_, opts)

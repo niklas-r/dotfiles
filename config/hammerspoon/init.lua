@@ -27,7 +27,7 @@ local mappings = {
   { MEH_MODS, 'P', 'Postman' },
   { HYPER_MODS, 'S', 'Signal' },
   { MEH_MODS, 'S', 'Slack' },
-  { MEH_MODS, 'T', 'Wezterm' },
+  { MEH_MODS, 'T', 'Rex' },
   { HYPER_MODS, 'T', 'Microsoft Teams (work or school)' }, -- Sigh...
 }
 

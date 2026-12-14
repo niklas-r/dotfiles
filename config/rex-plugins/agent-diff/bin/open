@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Open the CodeDiff window for one scope. Usage: open KEY BLOCK_ID [SESSION_ID]"""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import agent_diff as ad
+import runner
+
+if len(sys.argv) not in (3, 4) or sys.argv[1] not in ad.SCOPES:
+    sys.exit(__doc__)
+try:
+    runner.open_diff(*sys.argv[1:])
+except runner.DiffError as err:
+    sys.exit(f"agent-diff: {err}")

@@ -67,6 +67,7 @@
   "rose-pine": { "branch": "main", "commit": "ff483051a47e27d84bdef47703538df1ed9f4a47" },
   "schemastore.nvim": { "branch": "main", "commit": "fedd44cc5302fb574bee8342e076df752d3873e8" },
   "semgrep.nvim": { "branch": "main", "commit": "961cf89c4f9d567c23af14ef9fe1151a8c94480d" },
+  "smart-splits-backend-rex": { "branch": "master", "commit": "13950be0566162a54d8e5225dadf6de2399e2ea4" },
   "smart-splits.nvim": { "branch": "master", "commit": "6bca1b7ce2760d43e1cb0dc1d546184b4b67d373" },
   "snacks.nvim": { "branch": "main", "commit": "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e" },
   "store.nvim": { "branch": "main", "commit": "61af79fcf80c621afe2577a891dd74a937937dfb" },

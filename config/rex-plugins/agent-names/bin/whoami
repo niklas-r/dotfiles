@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Tell the agent in this block who it is, naming the block first if needed,
+or list every named agent.
+
+Usage: whoami [--wait SECONDS] | whoami --list
+"""
+
+import argparse
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+import agent_names as an
+
+
+SCOPE_NOTE = (
+    "Scope: your personality is a light running gag for your chat replies to the user only: "
+    "tone, word choice, the odd quip. It must not change your reasoning, accuracy, "
+    "thoroughness, decisions, code, commit messages, docs, or messages to other agents. "
+    "Drop it whenever it would hurt clarity."
+)
+
+
+BIN = os.path.dirname(os.path.abspath(__file__))
+
+
+def describe(name, names):
+    display, flair = an.display_for(name, names)
+    text = f"You are {display} (Rex block label: {name})."
+    if flair:
+        text += f" Personality: {flair}"
+    text += f' Message another agent with: {BIN}/send NAME "..." (names: {BIN}/whoami --list).'
+    return f"{text}\n{SCOPE_NOTE}"
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Show this block's agent name and personality.")
+    parser.add_argument("--list", action="store_true", help="list all live named agents")
+    parser.add_argument("--wait", type=float, metavar="SECONDS",
+                        help="limit each Rex call to SECONDS; print nothing and exit 0 on failure")
+    args = parser.parse_args()
+    names = an.load_names()
+    quiet = args.wait is not None
+    timeout = min(an.CALL_TIMEOUT, max(args.wait, 0.1)) if quiet else an.CALL_TIMEOUT
+
+    block_id = os.environ.get("REX_BLOCK")
+    if not args.list and not block_id:
+        if quiet:
+            return 0
+        print("whoami: not inside a Rex block (REX_BLOCK is unset)", file=sys.stderr)
+        return 1
+    try:
+        if args.list:
+            labels = an.block_labels(timeout)
+        else:
+            name = an.assign(block_id, names, timeout=timeout)
+    except an.RexError as e:
+        if quiet:
+            return 0
+        print(f"whoami: {e}", file=sys.stderr)
+        return 1
+
+    if args.list:
+        for block, label in sorted(labels.items(), key=lambda item: item[1]):
+            if an.is_name(label, names):
+                display, flair = an.display_for(label, names)
+                print(f"{label}\t{display} ({block})\t{flair}")
+        print(SCOPE_NOTE)
+    else:
+        print(describe(name, names))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

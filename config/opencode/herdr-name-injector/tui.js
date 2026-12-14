@@ -1,11 +1,45 @@
 import { Plugin } from "@opencode/plugin/tui";
 import { execFile } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { mkdir, readdir, rename, stat, unlink, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { promisify } from "node:util";
 
 const execFileAsync = promisify(execFile);
-const WHOAMI = `${process.env.HOME}/dotfiles/config/herdr/local-plugins/agent-names/bin/whoami`;
+const HOME = process.env.HOME;
 const KEY = "herdr-agent-name";
 const injected = new Set();
+const recorded = new Set();
+
+// Herdr is the innermost multiplexer when it runs inside a Rex pane, so it wins.
+const IN_HERDR = !!(process.env.HERDR_ENV === "1" || process.env.HERDR_PANE_ID || process.env.HERDR_SOCKET_PATH);
+const REX_BLOCK = IN_HERDR ? undefined : process.env.REX_BLOCK;
+const WHOAMI = REX_BLOCK
+  ? `${HOME}/dotfiles/config/rex-plugins/agent-names/bin/whoami`
+  : `${HOME}/dotfiles/config/herdr/local-plugins/agent-names/bin/whoami`;
+// Rex receives no opencode session reports, so the TUI writes the block id to
+// REX_SESSIONS/<sessionID> for server.js. Keep the path in sync there.
+const REX_SESSIONS = `${process.env.XDG_STATE_HOME || `${HOME}/.local/state`}/rex-plugins/agent-names/opencode-sessions`;
+const REX_SESSIONS_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+async function pruneRexSessions() {
+  const cutoff = Date.now() - REX_SESSIONS_TTL_MS;
+  for (const name of await readdir(REX_SESSIONS)) {
+    const file = join(REX_SESSIONS, name);
+    const { mtimeMs } = await stat(file).catch(() => ({ mtimeMs: Infinity }));
+    if (mtimeMs < cutoff) await unlink(file).catch(() => {});
+  }
+}
+
+async function recordRexSession(sessionID) {
+  if (recorded.has(sessionID)) return;
+  recorded.add(sessionID);
+  await mkdir(REX_SESSIONS, { recursive: true });
+  const tmp = join(REX_SESSIONS, `.${sessionID}.${randomUUID()}.tmp`);
+  await writeFile(tmp, REX_BLOCK);
+  await rename(tmp, join(REX_SESSIONS, sessionID));
+  await pruneRexSessions();
+}
 
 async function resolveIntroduction() {
   try {
@@ -32,13 +66,14 @@ function eventSessionID(details) {
 export default Plugin.define({
   id: "herdr.name-injector",
   setup(context) {
-    if (process.env.HERDR_ENV !== "1" || !process.env.HERDR_PANE_ID) return;
+    if (!REX_BLOCK && (process.env.HERDR_ENV !== "1" || !process.env.HERDR_PANE_ID)) return;
 
     async function inject(sessionID) {
       if (!sessionID) return;
+      if (REX_BLOCK) await recordRexSession(sessionID).catch(() => recorded.delete(sessionID));
       const value = await resolveIntroduction();
       if (!value) return;
-      const name = value.match(/herdr agent name: ([^)]+)/)?.[1] ?? "";
+      const name = value.match(/(?:herdr agent name|Rex block label): ([^)]+)/)?.[1] ?? "";
       const marker = `${sessionID}\n${name}`;
       if (injected.has(marker)) return;
       await context.client.session.instructions.entry.put({ sessionID, key: KEY, value });
