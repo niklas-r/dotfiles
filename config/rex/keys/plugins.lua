@@ -1,11 +1,11 @@
 -- agent-names (reroll the focused agent's name) and agent-diff (CodeDiff of what it changed).
 -- A plugin that fails to load is skipped; its error is printed to `rex config check` and `rex server logs`.
-local plugin_dir = os.getenv("HOME") .. "/dotfiles/config/rex-plugins/"
+local plugin_dir = os.getenv("HOME") .. "/.config/rex/local-plugins/"
 
 local function load(file)
 	local ok, err = pcall(dofile, plugin_dir .. file)
 	if not ok then
-		print("rex-plugins: " .. tostring(err))
+		print("local-plugins: " .. tostring(err))
 	end
 	return ok
 end

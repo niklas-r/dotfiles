@@ -40,7 +40,7 @@ Tests: `python3 -m unittest discover -s tests`.
 ## Install
 
 `~/.config/rex/init.lua` loads the action with
-`pcall(dofile, ".../rex-plugins/agent-diff/agent_diff.lua")`; then
+`pcall(dofile, ".../rex/local-plugins/agent-diff/agent_diff.lua")`; then
 `rex config reload`. A load error is printed to `rex config check` and
 `rex server logs`, and the rest of init.lua still loads. Requires `python3` (stdlib only; 3.9+), `git`, and nvim
 with codediff.nvim.

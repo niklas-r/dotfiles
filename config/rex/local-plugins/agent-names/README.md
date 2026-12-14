@@ -25,7 +25,7 @@ in any Rex session can message it with `bin/send jerry "..."`.
 ## Install
 
 `~/.config/rex/init.lua` loads the action with
-`pcall(dofile, ".../rex-plugins/agent-names/agent_names.lua")`; then
+`pcall(dofile, ".../rex/local-plugins/agent-names/agent_names.lua")`; then
 `rex config reload`. A load error is printed to `rex config check` and
 `rex server logs`, and the rest of init.lua still loads. Requires `python3` (stdlib only; 3.9+).
 

@@ -1,0 +1,2 @@
+plugins/
+local-plugins/**/__pycache__/

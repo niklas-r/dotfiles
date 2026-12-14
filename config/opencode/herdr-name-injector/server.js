@@ -29,7 +29,7 @@ const execFileAsync = promisify(execFile);
 const HOME = process.env.HOME;
 const MUXES = {
   herdr: { whoami: `${HOME}/dotfiles/config/herdr/local-plugins/agent-names/bin/whoami`, env: "HERDR_PANE_ID", timeout: 2_000 },
-  rex: { whoami: `${HOME}/dotfiles/config/rex-plugins/agent-names/bin/whoami`, env: "REX_BLOCK", timeout: 5_000 },
+  rex: { whoami: `${HOME}/dotfiles/config/rex/local-plugins/agent-names/bin/whoami`, env: "REX_BLOCK", timeout: 5_000 },
 };
 // Written by tui.js; keep the path in sync with REX_SESSIONS there.
 const REX_SESSIONS = `${process.env.XDG_STATE_HOME || `${HOME}/.local/state`}/rex-plugins/agent-names/opencode-sessions`;

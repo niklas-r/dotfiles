@@ -15,7 +15,7 @@ const recorded = new Set();
 const IN_HERDR = !!(process.env.HERDR_ENV === "1" || process.env.HERDR_PANE_ID || process.env.HERDR_SOCKET_PATH);
 const REX_BLOCK = IN_HERDR ? undefined : process.env.REX_BLOCK;
 const WHOAMI = REX_BLOCK
-  ? `${HOME}/dotfiles/config/rex-plugins/agent-names/bin/whoami`
+  ? `${HOME}/dotfiles/config/rex/local-plugins/agent-names/bin/whoami`
   : `${HOME}/dotfiles/config/herdr/local-plugins/agent-names/bin/whoami`;
 // Rex receives no opencode session reports, so the TUI writes the block id to
 // REX_SESSIONS/<sessionID> for server.js. Keep the path in sync there.
