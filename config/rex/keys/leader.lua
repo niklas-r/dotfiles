@@ -17,6 +17,7 @@ end
 
 -- Switching tabs and sessions
 rex.bind("ctrl+s>w", "pane.go_to")
+rex.bind("ctrl+s>a", "pane.view_activity")
 rex.bind("ctrl+s>tab", "client.navigate.back")
 rex.bind("ctrl+s>p", "client.tab.previous")
 rex.bind("ctrl+s>n", "client.tab.next")
