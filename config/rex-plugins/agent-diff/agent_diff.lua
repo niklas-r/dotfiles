@@ -29,5 +29,10 @@ rex.action{
     local r, err = rex.exec(argv)
     if r == nil then error(err, 0) end
     if not r.ok then error(r.stderr, 0) end
+    -- A CLI-created window becomes active in the session, but the app keeps showing its tab.
+    local window_id = r.stdout:match("window:%S+")
+    if window_id and ctx.client_id then
+      rex.client.queue("session.select", { session_id = ctx.session_id, window_id = window_id })
+    end
   end,
 }

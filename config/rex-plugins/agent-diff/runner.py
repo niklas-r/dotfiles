@@ -65,9 +65,8 @@ def resolve_args(key, block_id, process, repo):
 
 
 def open_diff(key, block_id, session=None):
-    """Open a `diff` window running nvim CodeDiff for the agent in `block_id`.
-
-    The window closes when nvim exits.
+    """Open a `diff` window running nvim CodeDiff for the agent in `block_id`
+    and return its window id. The window closes when nvim exits.
     """
     process = block_process(block_id)
     repo = ad.repo_dir(process)
@@ -75,4 +74,5 @@ def open_diff(key, block_id, session=None):
         raise DiffError(f"no working directory for {block_id}")
     cmd = ad.codediff_command(resolve_args(key, block_id, process, repo))
     where = ["-s", session] if session else []
-    run(["rex", "window", "new", *where, "diff", "-c", repo, "--", "nvim", "-c", cmd])
+    out = run(["rex", "window", "new", *where, "diff", "--json", "-c", repo, "--", "nvim", "-c", cmd])
+    return json.loads(out.stdout)["window_id"]

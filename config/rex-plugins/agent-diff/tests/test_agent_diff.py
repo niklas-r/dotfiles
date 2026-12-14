@@ -63,7 +63,8 @@ class OpenDiff(unittest.TestCase):
             if cmd[0] != "rex":
                 return real_run(cmd, **kw)
             self.calls.append(cmd)
-            out = {"foreground": {"pid": 42, "name": "claude", "cwd": self.repo}}
+            out = ({"window_id": "window:9"} if cmd[1:3] == ["window", "new"]
+                   else {"foreground": {"pid": 42, "name": "claude", "cwd": self.repo}})
             return subprocess.CompletedProcess(cmd, 0, json.dumps(out), "")
 
         patch = mock.patch.object(runner, "run", side_effect=run)
@@ -75,9 +76,9 @@ class OpenDiff(unittest.TestCase):
         return self.calls[-1]
 
     def test_uncommitted_opens_diff_window_in_agent_repo(self):
-        runner.open_diff("3", "block:1", "session:1")
+        self.assertEqual(runner.open_diff("3", "block:1", "session:1"), "window:9")
         self.assertEqual(self.window_cmd(), [
-            "rex", "window", "new", "-s", "session:1", "diff", "-c", self.repo, "--",
+            "rex", "window", "new", "-s", "session:1", "diff", "--json", "-c", self.repo, "--",
             "nvim", "-c", "CodeDiff --exit-on-close HEAD"])
 
     def test_vs_base_uses_default_branch(self):
