@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""annotate helper. Usage:
+  annotate add COMMENT SESSION_ID SESSION BLOCK_ID TITLE CWD   selection on stdin; prints the id
+  annotate draft new SESSION_ID SESSION BLOCK_ID TITLE CWD   selection on stdin; prints the draft path
+  annotate draft edit ID        prints the draft path of an existing comment
+  annotate edit DRAFT           run the editor on DRAFT, then store it; empty comment or editor failure cancels
+  annotate discard DRAFT        delete a draft and its sidecar
+  annotate delete ID | archive | restore SET | delete-set SET
+  annotate list                 ID COMMENT SELECTION TITLE BLOCK SESSION per line, tab-separated, fields escape \\t \\n \\\\
+  annotate sets                 ID ARCHIVED_AT COUNT per line
+  annotate md [ID]              Markdown of all active annotations, or one
+  annotate md-set SET           Markdown of an archived set
+Store: ${XDG_STATE_HOME:-~/.local/state}/rex-annotate/
+"""
+import os
+import shlex
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import annotate as an
+
+EDITOR_ARGS = ["-c", "set filetype=markdown", "-c", "normal! G", "-c", "startinsert!"]
+
+
+def edit_draft(draft):
+    try:
+        editor = shlex.split(os.environ.get("EDITOR", ""))
+        if not editor or os.path.basename(editor[0]) not in ("nvim", "vim"):
+            editor = ["nvim"]
+        if subprocess.run(editor + EDITOR_ARGS + [draft]).returncode == 0:
+            an.finish_draft(draft)
+    except (an.AnnotateError, OSError, ValueError) as err:
+        print(f"annotate: {err}\nYour draft is kept at {draft}\nPress Enter to close.", file=sys.stderr)
+        sys.stdin.readline()
+        sys.exit(1)
+    an.remove_draft(draft)
+
+
+cmd, args = (sys.argv[1], sys.argv[2:]) if len(sys.argv) > 1 else (None, [])
+out = sys.stdout
+try:
+    if cmd == "add" and len(args) == 6:
+        out.write(an.add(sys.stdin.buffer.read().decode(errors="replace"), *args) + "\n")
+    elif cmd == "draft" and args[:1] == ["new"] and len(args) == 6:
+        out.write(an.draft_for_new(sys.stdin.buffer.read().decode(errors="replace"), args[1:]) + "\n")
+    elif cmd == "draft" and args[:1] == ["edit"] and len(args) == 2:
+        out.write(an.draft_for_existing(args[1]) + "\n")
+    elif cmd == "discard" and len(args) == 1:
+        an.remove_draft(args[0])
+    elif cmd == "edit" and len(args) == 1:
+        edit_draft(args[0])
+    elif cmd == "delete" and len(args) == 1:
+        an.delete(*args)
+    elif cmd == "archive" and not args:
+        out.write(an.archive() + "\n")
+    elif cmd == "restore" and len(args) == 1:
+        an.restore(*args)
+    elif cmd == "delete-set" and len(args) == 1:
+        an.delete_archive(*args)
+    elif cmd == "list" and not args:
+        out.write(an.format_list(an.read_lines(an.active_path())))
+    elif cmd == "sets" and not args:
+        out.write(an.format_archives(an.read_lines(an.archives_path())))
+    elif cmd == "md" and len(args) <= 1:
+        rows = an.read_lines(an.active_path())
+        rows = [an.find(rows, args[0])] if args else rows
+        if not rows:
+            raise an.AnnotateError("no annotations")
+        out.write(an.format_markdown(rows))
+    elif cmd == "md-set" and len(args) == 1:
+        out.write(an.format_markdown(an.find(an.read_lines(an.archives_path()), args[0], "archived set")["annotations"]))
+    else:
+        sys.exit(__doc__)
+except an.AnnotateError as err:
+    sys.exit(f"annotate: {err}")
