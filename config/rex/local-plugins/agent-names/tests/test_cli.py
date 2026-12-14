@@ -109,7 +109,7 @@ class WhoamiTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         name = fake.labels()["block:1"]
         self.assertIn(f"(Rex block label: {name}).", proc.stdout)
-        self.assertIn(f'{ROOT / "bin" / "send"} NAME "..."', proc.stdout)
+        self.assertIn(f'{ROOT / "bin" / "agent"} send NAME "..."', proc.stdout)
 
     def test_named_block_keeps_its_name(self):
         fake = FakeRexEnv(self, {"block:1": "jerry"})
@@ -127,6 +127,12 @@ class WhoamiTest(unittest.TestCase):
             self.assertIn("chat replies to the user only", lines[1])
             self.assertIn("must not change your reasoning, accuracy", lines[1])
             self.assertIn("messages to other agents", lines[1])
+
+    def test_release_clears_the_agent_label_silently(self):
+        fake = FakeRexEnv(self, {"block:1": "jerry"})
+        proc = fake.run("whoami", "--release", "--wait", "5", block="block:1")
+        self.assertEqual((proc.returncode, proc.stdout), (0, ""), proc.stderr)
+        self.assertEqual(fake.labels(), {"block:1": ""})
 
     def test_list_shows_named_blocks_and_scope_note(self):
         proc = FakeRexEnv(self, {"block:1": "jerry", "block:2": "shell"}).run("whoami", "--list")

@@ -3,7 +3,7 @@
 Gives each Rex agent block (Claude, opencode, ...) a unique human name from
 `names.json`, each with a short personality: a speaking voice, never an
 attitude toward work. The name becomes the block's Rex label, and other agents
-in any Rex session can message it with `bin/send jerry "..."`.
+in any Rex session can message it with `bin/agent send jerry "..."` (or `bin/send`).
 
 ## How it works
 
@@ -11,6 +11,10 @@ in any Rex session can message it with `bin/send jerry "..."`.
   block with a name if its label is not one yet, then prints the identity for
   the agent to adopt. Agent start hooks call it (Claude `SessionStart`, the
   opencode injector). Codex blocks get a name only through reroll.
+- `whoami --release`, run when the agent exits, resets the block's label to
+  Rex's default if it is an agent name, and keeps the assignment. Claude's
+  `SessionEnd` hook (all reasons but `clear` and `resume`) and the opencode
+  injector (`tui.js`, on process exit) call it.
 - Names are picked at random from those not in use. When all are taken it
   falls back to `jerry-2`, `skye-3`, ...
 - Assignments are kept in `$XDG_STATE_HOME/rex-plugins/agent-names/assignments.json`
@@ -32,7 +36,7 @@ in any Rex session can message it with `bin/send jerry "..."`.
 ## whoami
 
 ```
-You are Jerry (Rex block label: jerry). Personality: ... Message another agent with: /abs/path/bin/send NAME "..." (names: /abs/path/bin/whoami --list).
+You are Jerry (Rex block label: jerry). Personality: ... Message another agent with: /abs/path/bin/agent send NAME "..." (names: /abs/path/bin/whoami --list).
 Scope: your personality is a light running gag for your chat replies to the user only: ...
 ```
 
@@ -54,6 +58,41 @@ into that block and presses Enter. It targets the block as
 `rex send -s BLOCK_ID -b BLOCK_ID`, because Rex resolves a bare `-b LABEL`
 only in the caller's session. It exits non-zero with an error when no agent
 has the name or its block is gone.
+
+## agent
+
+`bin/agent` is the helper the relay, handoff and overlord skills use instead
+of calling `rex` themselves (they find it as `$REX_AGENT_BIN`, defaulting to
+this path; its logic is in `rex_agents.py`). An agent is a live block whose
+label is a name from `names.json` or the name recorded for that block in
+`assignments.json`, or a block released on agent exit (label cleared by
+`whoami --release`), listed under its recorded name with `released` true.
+
+- `agent me`: this block's name, named first if needed (as whoami). Exits 2
+  outside a Rex block.
+- `agent list --json`: `[{name, block_id, cwd, program, app, state, released}]`. `cwd`
+  and `program` come from the block's foreground process (`cwd` falls back to
+  the reported pwd), `app` and `state` from its root `program_status` record (the first without an `id`; records with one are subagents)
+  (e.g. `working`, `idle`, `done`). A failing block call leaves its fields null.
+- `agent get NAME --json [--any]`: one such object; exits 1 when no live agent
+  has NAME. With `--any`, any live block holding NAME as its label or its
+  recorded name, agent or not: the same rule spawn uses to refuse a name.
+- `agent wait NAME --until STATE [--until STATE ...] [--timeout SECONDS]`: polls `get` every
+  second until the state is one of STATE (default timeout 60s), then prints
+  the agent; exits 1 on timeout or when the agent is gone.
+- `agent read NAME [--lines N]`: the last N (default 60) lines of the block's
+  screen and scrollback, soft wraps joined.
+- `agent send NAME MESSAGE...`: as `bin/send`.
+- `agent run NAME -- COMMAND...`: types the shell-quoted COMMAND and Enter.
+- `agent spawn --name NAME --cwd DIR [--session S] [--prompt TEXT] [--focus] [-- COMMAND...]`:
+  runs COMMAND (default `claude`, with TEXT as its first prompt) in a new
+  unfocused window labelled NAME, records NAME for the new block under the
+  state lock, and prints `{"name", "block_id"}`. whoami in that block keeps
+  the name. COMMAND runs inside `$SHELL -l -i`, which stays in the block once
+  COMMAND exits, so the agent can be restarted there. Exits 2 when NAME is
+  invalid or already held by a live block.
+
+Errors go to stderr: exit 1 on a Rex or lookup failure, 2 on bad usage.
 
 ## Editing names
 

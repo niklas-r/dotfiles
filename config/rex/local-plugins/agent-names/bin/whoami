@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Tell the agent in this block who it is, naming the block first if needed,
-or list every named agent.
+list every named agent, or (on agent exit) reset the block's label.
 
-Usage: whoami [--wait SECONDS] | whoami --list
+Usage: whoami [--wait SECONDS] | whoami --list | whoami --release [--wait SECONDS]
 """
 
 import argparse
@@ -30,13 +30,15 @@ def describe(name, names):
     text = f"You are {display} (Rex block label: {name})."
     if flair:
         text += f" Personality: {flair}"
-    text += f' Message another agent with: {BIN}/send NAME "..." (names: {BIN}/whoami --list).'
+    text += f' Message another agent with: {BIN}/agent send NAME "..." (names: {BIN}/whoami --list).'
     return f"{text}\n{SCOPE_NOTE}"
 
 
 def main():
     parser = argparse.ArgumentParser(description="Show this block's agent name and personality.")
     parser.add_argument("--list", action="store_true", help="list all live named agents")
+    parser.add_argument("--release", action="store_true",
+                        help="reset this block's agent label; for agent exit hooks")
     parser.add_argument("--wait", type=float, metavar="SECONDS",
                         help="limit each Rex call to SECONDS; print nothing and exit 0 on failure")
     args = parser.parse_args()
@@ -53,6 +55,9 @@ def main():
     try:
         if args.list:
             labels = an.block_labels(timeout)
+        elif args.release:
+            an.release(block_id, names, timeout)
+            return 0
         else:
             name = an.assign(block_id, names, timeout=timeout)
     except an.RexError as e:

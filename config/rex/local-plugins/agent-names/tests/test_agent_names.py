@@ -107,6 +107,12 @@ class AssignTest(unittest.TestCase):
         self.path = an.state_path()
 
     def assign(self, labels, block="a", **kw):
+        return self.call(an.assign, labels, block, self.names, **kw)
+
+    def release(self, labels, block="a"):
+        return self.call(an.release, labels, block, self.names)
+
+    def call(self, fn, labels, *args, **kw):
         renames = []
 
         def rex(*args, **_):
@@ -122,12 +128,17 @@ class AssignTest(unittest.TestCase):
             raise AssertionError(args)
 
         with mock.patch.object(an, "rex", side_effect=rex):
-            name = an.assign(block, self.names, **kw)
-        return name, renames
+            result = fn(*args, **kw)
+        return result, renames
 
     def test_sticky_name_is_restored(self):
         an.save_state(self.path, {"a": "skye"})
         self.assertEqual(self.assign({"a": "claude"}), ("skye", [("a", "skye")]))
+
+    def test_released_block_gets_its_name_back(self):
+        an.save_state(self.path, {"a": "skye", "b": "custom"})
+        self.assertEqual(self.assign({"a": "", "b": "jerry"}), ("skye", [("a", "skye")]))
+        self.assertEqual(self.assign({"a": "jerry", "b": ""}, block="b"), ("custom", [("b", "custom")]))
 
     def test_sticky_name_taken_gets_another(self):
         an.save_state(self.path, {"a": "skye"})
@@ -152,6 +163,15 @@ class AssignTest(unittest.TestCase):
     def test_unknown_block_fails(self):
         with self.assertRaises(an.RexError):
             self.assign({"b": "shell"})
+
+    def test_release_clears_the_label_and_keeps_the_sticky_name(self):
+        an.save_state(self.path, {"a": "jerry"})
+        self.assertEqual(self.release({"a": "jerry"}), ("jerry", [("a", "")]))
+        self.assertEqual(an.load_state(self.path), {"a": "jerry"})
+        self.assertEqual(self.assign({"a": "Block 1"}), ("jerry", [("a", "jerry")]))
+
+    def test_release_leaves_other_labels_alone(self):
+        self.assertEqual(self.release({"a": "build"}), (None, []))
 
 
 if __name__ == "__main__":

@@ -135,8 +135,8 @@ def in_use_names(labels, state, names, exclude_block=None):
 
 # --- rex -------------------------------------------------------------------
 
-def rex(*args, timeout=CALL_TIMEOUT):
-    """Run the rex CLI; parsed JSON stdout, or {} when it prints nothing."""
+def rex(*args, timeout=CALL_TIMEOUT, raw=False):
+    """Run the rex CLI; parsed JSON stdout, or {} when it prints nothing. With raw, stdout as is."""
     dirs = [os.environ.get("REX_BIN_DIR", ""), str(REX_APP_BIN), os.environ.get("PATH", ""),
             "/opt/homebrew/bin"]
     exe = shutil.which("rex", path=os.pathsep.join(dirs)) or "rex"
@@ -149,6 +149,8 @@ def rex(*args, timeout=CALL_TIMEOUT):
         raise RexError(f"{where}: {e}")
     if proc.returncode != 0:
         raise RexError(f"{where}: {proc.stderr.strip() or proc.stdout.strip()}")
+    if raw:
+        return proc.stdout
     try:
         return json.loads(proc.stdout) if proc.stdout.strip() else {}
     except ValueError:
@@ -200,15 +202,36 @@ def assign(block_id, names, reroll=False, timeout=CALL_TIMEOUT):
     return name
 
 
+def release(block_id, names, timeout=CALL_TIMEOUT):
+    """Reset the block's label to Rex's default if it is an agent name; the name it had, or None.
+
+    Keeps the assignment, so an agent restarted in the block gets the name back.
+    """
+    path = state_path()
+    with state_lock(path, timeout):
+        label = block_labels(timeout).get(block_id)
+        if not (is_name(label, names) or (label and load_state(path).get(block_id) == label)):
+            return None
+        rex("block", "rename", block_id, "", timeout=timeout)
+        log(f"released {block_id} {label}")
+    return label
+
+
+def block_of(name):
+    """The block id the state file assigns `name`."""
+    block_id = next((b for b, n in load_state(state_path()).items() if n == name), None)
+    if block_id is None:
+        raise RexError(f"no agent named {name}")
+    return block_id
+
+
 def send(name, message, timeout=CALL_TIMEOUT):
     """Type `message` into the block assigned `name`, then press Enter.
 
     Targets the block by id with -s and -b both set: Rex resolves a bare -b
     only in the caller's session.
     """
-    block_id = next((b for b, n in load_state(state_path()).items() if n == name), None)
-    if block_id is None:
-        raise RexError(f"no agent named {name}")
+    block_id = block_of(name)
     try:
         rex("send", "-s", block_id, "-b", block_id, "--", message, timeout=timeout)
         rex("send-key", "-s", block_id, "-b", block_id, "enter", timeout=timeout)
