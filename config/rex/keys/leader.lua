@@ -8,6 +8,8 @@ rex.bind("ctrl+s>space", "client.palette.toggle")
 rex.bind("ctrl+s>z", "pane.zoom")
 rex.bind("ctrl+s>c", "client.tab.new")
 rex.bind("ctrl+s>shift+n", "session.new")
+rex.bind("ctrl+s>shift+w", "session.rename")
+rex.bind("ctrl+s>shift+t", "client.tab.rename")
 rex.bind("ctrl+s>s", "pane.split", { direction = "down" })
 rex.bind("ctrl+s>v", "pane.split", { direction = "right" })
 
