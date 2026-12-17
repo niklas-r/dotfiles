@@ -8,6 +8,8 @@
 [alias]
 	please = push --force-with-lease
 	oops = commit --amend --no-edit
+	hdiff = -c core.pager=\"hunk pager\" diff
+	hshow = -c core.pager=\"hunk pager\" show
 [rerere]
 	enabled = true
 [fetch]

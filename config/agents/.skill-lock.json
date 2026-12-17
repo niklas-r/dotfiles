@@ -11,12 +11,14 @@
     "fx",
     "gemini-cli",
     "github-copilot",
+    "goose",
     "kilo",
     "kimi-code-cli",
     "opencode",
     "pi",
     "warp",
     "zed",
+    "zencoder",
     "claude-code"
   ],
   "skills": {
@@ -64,6 +66,16 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/herdrdev/herdr.git",
       "updatedAt": "2026-09-17T14:44:56.653Z"
+    },
+    "hunk-review": {
+      "commit": "5547a0cf1f58da1cd053e2f8b461287ae07229a9",
+      "installedAt": "2026-12-16T08:27:29.199Z",
+      "skillFolderHash": "cff496e671d9f5c807d6e7e0c0c2f47f63a011f5",
+      "skillPath": ".agents/skills/hunk-review/SKILL.md",
+      "source": "modem-dev/hunk",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/modem-dev/hunk.git",
+      "updatedAt": "2026-12-16T08:27:29.199Z"
     },
     "jscpd": {
       "installedAt": "2026-09-17T16:17:22.979Z",

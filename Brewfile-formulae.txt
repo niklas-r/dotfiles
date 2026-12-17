@@ -29,6 +29,7 @@ graphviz
 grype
 hashicorp/tap/terraform
 herdr
+hunk
 imagemagick
 imagesnap
 jq
