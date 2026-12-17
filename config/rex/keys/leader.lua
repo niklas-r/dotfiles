@@ -24,3 +24,12 @@ rex.bind("ctrl+s>b", "client.sidebar.toggle")
 rex.bind("ctrl+s>tab", "client.navigate.back")
 rex.bind("ctrl+s>p", "client.tab.previous")
 rex.bind("ctrl+s>n", "client.tab.next")
+
+-- leader ? lists the leader keys. On the Swedish layout ? is shift+plus.
+rex.bind("ctrl+s>shift+plus", "client.key_hints.show")
+
+-- Move through Rex's own lists while one is open
+for _, mode in ipairs({ "switcher", "palette", "activity" }) do
+	rex.bind(mode .. "/ctrl+j", "client.list.next")
+	rex.bind(mode .. "/ctrl+k", "client.list.previous")
+end
