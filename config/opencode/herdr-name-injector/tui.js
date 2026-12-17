@@ -1,5 +1,5 @@
 import { Plugin } from "@opencode/plugin/tui";
-import { execFile } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { mkdir, readdir, rename, stat, unlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -85,6 +85,10 @@ export default Plugin.define({
       void inject(eventSessionID(details) ?? currentSessionID(context)).catch(() => {});
     });
     void inject(currentSessionID(context)).catch(() => {});
+    // Reset the block's label when opencode exits; detached, so it outlives this process.
+    const release = () =>
+      spawn(WHOAMI, ["--release", "--wait", "3"], { detached: true, stdio: "ignore" }).unref();
+    if (REX_BLOCK) process.once("exit", release);
     return () => stop();
   },
 });
