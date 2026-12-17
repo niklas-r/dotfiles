@@ -65,7 +65,7 @@ au('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = aug.Cursor,
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 
